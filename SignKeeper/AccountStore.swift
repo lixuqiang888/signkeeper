@@ -148,14 +148,21 @@ enum AccountStore {
         URL(string: "https://ani.sidestore.io")!,
         URL(string: "https://mac-ani.jkcoxson.com")!,
         URL(string: "https://ani3.stikstore.app")!,
+        URL(string: "https://ani.iloader.app")!,
+        URL(string: "https://ani2.stikstore.app")!,
+        URL(string: "https://ani.jkcoxson.com")!,
     ]
-    /// 固定线路（多线路，自有命名）：A 主 / B 备用 / C SideStore。
+    /// 固定线路（多线路，自有命名）：与 SideStore / AltStore
+    /// 公开服务器列表对齐，A 主 / 其余备用，登录失败自动逐条切换。
     static let anisetteLines: [(name: String, url: URL)] = [
         ("线路 A · 主节点", defaultAnisetteNodeURL),
         ("线路 B · 备用", URL(string: "https://ani.stikstore.app")!),
         ("线路 C · SideStore 节点", URL(string: "https://ani.sidestore.io")!),
         ("线路 D · jkcoxson 节点", URL(string: "https://mac-ani.jkcoxson.com")!),
         ("线路 E · StikStore 3 节点", URL(string: "https://ani3.stikstore.app")!),
+        ("线路 F · iloader 节点", URL(string: "https://ani.iloader.app")!),
+        ("线路 G · StikStore 2 节点", URL(string: "https://ani2.stikstore.app")!),
+        ("线路 H · jkcoxson 2 节点", URL(string: "https://ani.jkcoxson.com")!),
     ]
     /// 候选顺序：当前节点 → 默认 → 备用，去重。
     static var anisetteNodeCandidates: [URL] {
