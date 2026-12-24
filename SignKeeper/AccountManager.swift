@@ -264,17 +264,18 @@ final class AccountManager: ObservableObject {
                 statusText = "这个账号有 \(fetched.count) 个团队，选一个继续。"
             }
         } catch {
-            // 苹果登录端 503/non-plist（边缘繁忙或当前线路自称被边缘拒）：
+            // 苹果登录端 503/non-plist（边缘繁忙或当前线路自称被边缘拒）
+            // 或 -29004 environment mismatch（当前线路身份被苹果拒绝）：
             // 自动换下一条验证线路整段重试登录，用户不用手换不用重填。
             // 最多换 3 条；验证码若已输过可能要再输一次（新会话）。
-            if Self.isServerBusy(error), let current = lastLoginNodeURL,
+            if Self.isRetryableLineError(error), let current = lastLoginNodeURL,
                login503Retry < 3,
                let next = Self.nextLine(after: current) {
                 login503Retry += 1
                 AccountStore.anisetteNodeURL = next
                 let name = AccountStore.anisetteLines.first { $0.url == next }?.name ?? next.host ?? "下一条"
-                SharedLog.add("账号", "苹果服务器 503，自动换线路重试（第 \(login503Retry) 次 → \(name)）")
-                statusText = "苹果服务器繁忙（503），已自动换到\(name)重试，不用重新填…"
+                SharedLog.add("账号", "当前线路被苹果拒绝，自动换线路重试（第 \(login503Retry) 次 → \(name)）")
+                statusText = "当前线路被苹果拒绝，已自动换到\(name)重试，不用重新填…"
                 errorText = nil
                 try? await Task.sleep(nanoseconds: 2_000_000_000)
                 isBusy = false
@@ -654,15 +655,19 @@ final class AccountManager: ObservableObject {
         repairContinuation = nil
     }
 
-    /// 苹果登录端 5xx / non-plist = 服务器繁忙或边缘拒绝，可换线重试。
-    static func isServerBusy(_ error: Error) -> Bool {
+    /// 苹果登录端 5xx / non-plist = 服务器繁忙或边缘拒绝；
+    /// -29004 environment mismatch = 当前线路的 anisette 身份
+    /// 被苹果拒绝。两者换一条验证线路都可能恢复，可换线重试。
+    static func isRetryableLineError(_ error: Error) -> Bool {
         let text = "\(error.localizedDescription) \(String(describing: error))"
         return text.contains("HTTP 503") || text.contains("HTTP 502")
             || text.contains("HTTP 504") || text.contains("non-plist")
             || text.contains("badServerResponse")
+            || text.contains("-29004")
+            || text.contains("environment mismatch")
     }
 
-    /// 线路池里当前线的下一条（按 A→B→C→D→E 顺序，不回绕已试过的）。
+    /// 线路池里当前线的下一条（按 A→H 顺序，不回绕已试过的）。
     static func nextLine(after current: URL) -> URL? {
         let lines = AccountStore.anisetteLines.map(\.url)
         guard let i = lines.firstIndex(of: current) else {
