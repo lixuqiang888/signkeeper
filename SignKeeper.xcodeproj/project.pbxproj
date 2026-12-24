@@ -269,11 +269,11 @@
 			ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconInk AppIconDark AppIconBlue AppIconGreen AppIconChickDark";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			CODE_SIGN_STYLE = Automatic;
-			CURRENT_PROJECT_VERSION = 39;
+			CURRENT_PROJECT_VERSION = 40;
 			INFOPLIST_FILE = SignKeeper/Info.plist;
 			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-			MARKETING_VERSION = 0.7.2;
+			MARKETING_VERSION = 0.7.3;
 			PRODUCT_BUNDLE_IDENTIFIER = com.iosjs520.signkeeper;
 			PRODUCT_NAME = "$(TARGET_NAME)";
 			SDKROOT = iphoneos;
@@ -286,11 +286,11 @@
 			ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconInk AppIconDark AppIconBlue AppIconGreen AppIconChickDark";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			CODE_SIGN_STYLE = Automatic;
-			CURRENT_PROJECT_VERSION = 39;
+			CURRENT_PROJECT_VERSION = 40;
 			INFOPLIST_FILE = SignKeeper/Info.plist;
 			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
-			MARKETING_VERSION = 0.7.2;
+			MARKETING_VERSION = 0.7.3;
 			PRODUCT_BUNDLE_IDENTIFIER = com.iosjs520.signkeeper;
 			PRODUCT_NAME = "$(TARGET_NAME)";
 			SDKROOT = iphoneos;
